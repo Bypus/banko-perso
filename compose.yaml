@@ -1,0 +1,34 @@
+services:
+  # Backend API
+  backend:
+    build: ./backend
+    container_name: bank-backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - bank-data:/app/data
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+    restart: unless-stopped
+
+  # Frontend React
+  frontend:
+    build: ./frontend
+    container_name: bank-frontend
+    ports:
+      - "3000:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  bank-data:

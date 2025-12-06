@@ -1,0 +1,71 @@
+# ==========================================
+# Banko Perso - .gitignore
+# ==========================================
+
+# ===== Base de données SQLite =====
+backend/data/*.db
+backend/data/*.db-shm
+backend/data/*.db-wal
+*.sqlite
+*.sqlite3
+
+# ===== Node.js =====
+node_modules/
+*.log*
+
+# ===== Frontend (React + Vite) =====
+frontend/node_modules/
+frontend/dist/
+.vite/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ===== Backend (Node.js + Express) =====
+backend/node_modules/
+backend/.env
+backend/.env.local
+
+# ===== Docker =====
+.docker/
+
+# ===== VSCode =====
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# ===== Dev Containers =====
+.devcontainer/
+
+# ===== Logs =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== Environnement =====
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# ===== Backup =====
+*.bak
+*.backup
+*.old
+*.orig
+backup/
+
+# ===== Autres =====
+.tmp/
+.temp/
+tmp/
+temp/
