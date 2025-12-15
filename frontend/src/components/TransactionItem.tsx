@@ -6,12 +6,14 @@ interface TransactionItemProps {
   transaction: Transaction;
   onEdit: (transaction: Transaction) => void;
   onDelete: (id: number) => void;
+  blurAmount?: boolean;
 }
 
 export const TransactionItem: React.FC<TransactionItemProps> = ({
   transaction,
   onEdit,
-  onDelete
+  onDelete,
+  blurAmount = false
 }) => {
   return (
     <div
@@ -42,7 +44,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
       <div className="flex items-center gap-3">
         <p className={`text-xl font-bold ${
           transaction.type === 'income' ? 'text-green-500' : 'text-red-500'
-        }`}>
+        } ${blurAmount ? 'blur-md select-none' : ''} transition-all`}>
           {transaction.type === 'income' ? '+' : '-'}{transaction.amount.toFixed(2)} €
         </p>
         <button

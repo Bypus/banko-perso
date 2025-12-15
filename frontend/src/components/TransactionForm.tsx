@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Check, X, Loader2 } from 'lucide-react';
+import { Check, X, Loader2, ChevronDown, ChevronUp } from 'lucide-react';
 import { FormData, Transaction, CATEGORIES } from '../types';
 
 interface TransactionFormProps {
@@ -8,6 +8,56 @@ interface TransactionFormProps {
   onSave: (data: FormData) => Promise<boolean>;
   onCancel: () => void;
 }
+
+interface CustomDropdownProps {
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string }[];
+  placeholder?: string;
+}
+
+const CustomDropdown: React.FC<CustomDropdownProps> = ({ value, onChange, options, placeholder }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  
+  const selectedLabel = options.find(opt => opt.value === value)?.label || placeholder || 'Sélectionner';
+  
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between px-4 py-2 bg-[#2A2A2A] border border-[#3A3A3A] text-white rounded-lg hover:bg-[#3A3A3A] focus:outline-none focus:ring-2 focus:ring-[#E07B00] transition-colors"
+      >
+        <span className={value ? 'text-white' : 'text-gray-500'}>{selectedLabel}</span>
+        {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+      </button>
+      
+      {isOpen && (
+        <div className="absolute top-full left-0 right-0 mt-1 bg-[#2A2A2A] border border-[#3A3A3A] rounded-lg shadow-lg z-20">
+          {options.map((opt, idx) => (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => {
+                onChange(opt.value);
+                setIsOpen(false);
+              }}
+              className={`w-full text-left px-4 py-2 transition-colors ${
+                value === opt.value
+                  ? 'bg-[#E07B00] text-white'
+                  : 'text-gray-400 hover:bg-[#3A3A3A]'
+              } ${idx === 0 ? 'rounded-t-lg' : ''} ${
+                idx === options.length - 1 ? 'rounded-b-lg' : ''
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const TransactionForm: React.FC<TransactionFormProps> = ({
   transaction,
@@ -103,16 +153,15 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({
         />
 
         {/* Catégorie */}
-        <select
+        <CustomDropdown
           value={formData.category}
-          onChange={(e) => setFormData({...formData, category: e.target.value})}
-          className="w-full px-4 py-2 bg-[#2A2A2A] border border-[#3A3A3A] text-white rounded-lg focus:ring-2 focus:ring-[#E07B00] focus:border-transparent"
-        >
-          <option value="">Sélectionner une catégorie</option>
-          {CATEGORIES[formData.type].map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
+          onChange={(val) => setFormData({...formData, category: val})}
+          options={[
+            { value: '', label: 'Sélectionner une catégorie' },
+            ...CATEGORIES[formData.type].map(cat => ({ value: cat, label: cat }))
+          ]}
+          placeholder="Sélectionner une catégorie"
+        />
 
         {/* Date */}
         <input

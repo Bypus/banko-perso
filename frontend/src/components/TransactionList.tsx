@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Eye, EyeOff } from 'lucide-react';
 import { Transaction } from '../types';
 import { TransactionItem } from './TransactionItem';
 
@@ -20,6 +20,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(ITEMS_PER_PAGE);
   const [showSizeDropdown, setShowSizeDropdown] = useState(false);
+  const [blurAmounts, setBlurAmounts] = useState(false);
   
   const totalPages = Math.ceil(transactions.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -48,7 +49,15 @@ export const TransactionList: React.FC<TransactionListProps> = ({
         <h2 className="text-xl font-bold text-white">
           Transactions ({transactions.length})
         </h2>
-        <div className="relative">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setBlurAmounts(!blurAmounts)}
+            className="flex items-center justify-center px-4 py-2 rounded-lg bg-[#2A2A2A] text-gray-400 hover:bg-[#3A3A3A] focus:outline-none transition-colors"
+            title={blurAmounts ? "Afficher les montants" : "Masquer les montants"}
+          >
+            {blurAmounts ? <EyeOff className="w-6 h-6" /> : <Eye className="w-6 h-6" />}
+          </button>
+          <div className="relative">
           <button
             onClick={() => setShowSizeDropdown(!showSizeDropdown)}
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2A2A2A] text-gray-400 hover:bg-[#3A3A3A] focus:outline-none transition-colors"
@@ -76,6 +85,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
               ))}
             </div>
           )}
+          </div>
         </div>
       </div>
       
@@ -97,6 +107,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
                       transaction={transaction}
                       onEdit={onEdit}
                       onDelete={onDelete}
+                      blurAmount={blurAmounts}
                     />
                   ))}
                 </div>
